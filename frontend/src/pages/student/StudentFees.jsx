@@ -76,7 +76,7 @@ export default function StudentFees() {
         <div>
           <h1 className="text-2xl font-bold">Fee &amp; Challan</h1>
           <p className="text-sm text-[var(--text-secondary)]">
-            Current semester tuition challan, idempotent simulated payment, and verification receipt.
+            Spring 2027 tuition challan and payment receipt.
           </p>
         </div>
 
@@ -200,7 +200,7 @@ export default function StudentFees() {
             </div>
           ) : (
             <div className="text-xs text-[var(--text-secondary)]">
-              Simulated payment marks your challan paid atomically and unlocks course registration &amp; exams.
+              Complete payment to unlock course registration and exam hall entry.
             </div>
           )}
 
@@ -246,7 +246,7 @@ export default function StudentFees() {
               </button>
             </div>
             <p className="text-sm text-[var(--text-secondary)] mb-4">
-              This simulates a verified fee payment without an external payment gateway (no real money is charged). Duplicate clicks are safely handled by atomic SQL checks.
+              Confirm online fee payment for this semester challan (simulated portal payment — no real card is charged).
             </p>
             <div className="p-3.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-xs space-y-1.5 mb-5">
               <div className="flex justify-between">

@@ -103,7 +103,7 @@ export default function CourseRegistration() {
         <div>
           <h1 className="text-xl sm:text-2xl font-bold">Course Registration — Semester {user.semester}</h1>
           <p className="text-sm text-[var(--text-secondary)]">
-            Atomic seat allocation with real-time remaining capacity and automatic waitlist queue.
+            Spring 2027 offered courses and seat availability.
           </p>
         </div>
 
@@ -117,7 +117,7 @@ export default function CourseRegistration() {
 
       {/* Eligibility & Credit Cap KPI Row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="portal-card p-4">
+        <div className="portal-card portal-card-hover p-4">
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-xs text-[var(--text-secondary)] font-medium">
               Registration Window

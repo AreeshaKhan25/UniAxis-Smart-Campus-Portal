@@ -34,9 +34,9 @@ export default function StudentExams() {
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-xl sm:text-2xl font-bold">Take Exam</h1>
+        <h1 className="text-xl sm:text-2xl font-bold">Online Assessments</h1>
         <p className="text-sm text-[var(--text-secondary)]">
-          Server-timed multiple-choice assessments for your registered courses. Answers autosave in real time and resume safely on page refresh.
+          Timed course quizzes for your registered subjects.
         </p>
       </div>
 

@@ -82,7 +82,7 @@ export default function MyResults() {
 
       {/* Top CGPA KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="portal-card p-5">
+        <div className="portal-card portal-card-hover p-5">
           <span className="text-xs uppercase tracking-wider text-[var(--text-secondary)] font-semibold block">
             Cumulative CGPA
           </span>

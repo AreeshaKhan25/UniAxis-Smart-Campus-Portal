@@ -138,7 +138,7 @@ export default function VerifyChallan() {
           </button>
           <Link
             to={backDest}
-            className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#6F3BBD] hover:bg-[#5C2FA2] text-white text-xs font-semibold hover:-translate-y-0.5 transition-all"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>{user ? 'Back to Portal' : 'Sign In'}</span>
@@ -146,15 +146,15 @@ export default function VerifyChallan() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-8 sm:py-12">
-        <div className="text-center mb-8">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-3">
+      <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-8 sm:py-12 animate-page-in">
+        <div className="text-center mb-7">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF8EB] dark:bg-emerald-950/50 text-[#4C8F36] dark:text-[#8ECE7E] text-xs font-bold uppercase tracking-wider mb-2.5">
             <ShieldCheck className="w-3.5 h-3.5" />
-            Fraud-Prevention Verification
+            Official Receipt Verification
           </span>
-          <h1 className="text-2xl sm:text-3xl font-bold mb-2">Verify Fee Challan</h1>
-          <p className="text-sm text-[var(--text-secondary)] max-w-xl mx-auto">
-            Confirm the authenticity and live payment status of any COMSATS Abbottabad fee challan using its unique challan number and 8-character receipt code.
+          <h1 className="text-2xl sm:text-3xl font-bold mb-1.5">Verify Fee Challan</h1>
+          <p className="text-sm text-[var(--text-secondary)] max-w-lg mx-auto">
+            Enter a challan number and its 8-character receipt code to check payment authenticity.
           </p>
         </div>
 
@@ -198,7 +198,7 @@ export default function VerifyChallan() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="w-full h-11 rounded-full bg-[#5BA642] hover:bg-[#4C8F36] disabled:opacity-60 text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer shadow-sm hover:-translate-y-0.5 transition-all"
               >
                 {loading ? (
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

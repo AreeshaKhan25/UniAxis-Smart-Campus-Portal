@@ -112,7 +112,7 @@ export default function AdminDashboard() {
           </strong>
         </div>
 
-        <div className="portal-card p-5">
+        <div className="portal-card portal-card-hover p-5">
           <div className="flex items-center justify-between mb-3">
             <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <Receipt className="w-4 h-4" />
@@ -133,7 +133,7 @@ export default function AdminDashboard() {
           </strong>
         </div>
 
-        <div className="portal-card p-5">
+        <div className="portal-card portal-card-hover p-5">
           <div className="flex items-center justify-between mb-3">
             <div className="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
               <TrendingUp className="w-4 h-4" />
@@ -150,7 +150,7 @@ export default function AdminDashboard() {
           </strong>
         </div>
 
-        <div className="portal-card p-5">
+        <div className="portal-card portal-card-hover p-5">
           <div className="flex items-center justify-between mb-3">
             <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
               <AlertTriangle className="w-4 h-4" />

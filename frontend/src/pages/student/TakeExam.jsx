@@ -184,7 +184,7 @@ export default function TakeExam() {
             <h1 className="text-sm sm:text-base font-bold truncate">{exam.title}</h1>
           </div>
           <span className="text-xs text-[var(--text-secondary)] hidden sm:inline">
-            Server timer active · Refreshing resumes automatically without losing answers
+            Responses save automatically as you answer
           </span>
         </div>
 
@@ -342,7 +342,7 @@ export default function TakeExam() {
           <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
             <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <span>
-              Auto-submits automatically at <strong className="font-mono-num">00:00</strong>. Answer keys are never transmitted to the browser.
+              Submits automatically when the timer reaches <strong className="font-mono-num">00:00</strong>.
             </span>
           </div>
         </div>

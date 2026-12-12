@@ -230,30 +230,30 @@ export default function TeacherAttendance() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#3D3249] via-[#534267] to-[#65527C] text-white p-6 sm:p-7 shadow-lg border border-white/10">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="plum-hero-banner rounded-3xl text-white p-6 sm:p-7 shadow-lg">
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E3C49B]/20 border border-[#E3C49B]/40 text-[#E3C49B] text-xs font-bold mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/18 border border-white/25 text-white text-xs font-bold mb-2">
               <ClipboardCheck className="w-3.5 h-3.5" />
               <span>Faculty Portal · Spring 2027</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Course Roster &amp; Attendance
             </h1>
-            <p className="text-xs sm:text-sm text-white/80 mt-1">
-              View students officially registered in each course, mark lecture attendance by date, and monitor cumulative 75% eligibility.
+            <p className="text-xs sm:text-sm text-purple-100/90 mt-1">
+              Record lecture attendance by date and track 75% course eligibility.
             </p>
           </div>
 
           {rosterData?.course && (
-            <div className="rounded-2xl bg-black/22 border border-white/15 px-4 py-3 shrink-0">
-              <div className="text-[11px] uppercase tracking-wider text-[#E3C49B] font-bold">
+            <div className="rounded-2xl bg-white/14 backdrop-blur-xs border border-white/20 px-4 py-3 shrink-0">
+              <div className="text-[11px] uppercase tracking-wider text-purple-100 font-bold">
                 Selected Course
               </div>
               <div className="text-sm sm:text-base font-bold mt-0.5">
                 {rosterData.course.code} — {rosterData.course.title}
               </div>
-              <div className="text-xs text-white/75 mt-0.5">
+              <div className="text-xs text-purple-100/85 mt-0.5">
                 Semester {rosterData.course.semester} · {rosterData.course.creditHours} Cr ·{' '}
                 {rosterData.course.enrolledCount}/{rosterData.course.totalSeats} Enrolled
               </div>

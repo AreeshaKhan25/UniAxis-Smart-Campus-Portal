@@ -86,57 +86,57 @@ export default function StudentDashboard() {
 
   return (
     <div className="space-y-6">
-      {/* UniAxis Warm Charcoal-Plum Student Summary Hero Banner */}
-      <section className="rounded-2xl bg-gradient-to-r from-[#3D363F] via-[#4E425A] to-[#63507A] border border-[#A5937B]/40 text-white p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-md">
-        <div className="min-w-0">
+      {/* Royal Plum Student Summary Hero Banner */}
+      <section className="plum-hero-banner rounded-3xl text-white p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-[0_14px_32px_-8px_rgba(111,59,189,0.42)]">
+        <div className="relative z-10 min-w-0">
           <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="font-mono-num text-xs font-bold px-2.5 py-1 rounded-md bg-[#E3C49B]/20 text-[#E3C49B] border border-[#E3C49B]/35">
+            <span className="font-mono-num text-xs font-bold px-3 py-1 rounded-full bg-white/18 text-white border border-white/25">
               {user.rollNumber}
             </span>
-            <span className="text-xs text-[#E9E3DE]/90">
+            <span className="text-xs text-purple-100 font-medium">
               {user.program || user.department} · Semester {user.semester}
             </span>
             {user.feeDefaulter && (
-              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-500/25 text-red-200 border border-red-400/30">
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-500/35 text-white border border-red-300/40">
                 Fee Defaulter Hold
               </span>
             )}
           </div>
           <h1 className="text-xl sm:text-3xl font-bold tracking-tight truncate">{user.name}</h1>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1 truncate">{user.email}</p>
+          <p className="text-xs sm:text-sm text-purple-100/85 mt-1 truncate">{user.email}</p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-          <div className="rounded-xl bg-white/8 border border-white/10 px-3.5 sm:px-4 py-3">
-            <span className="text-[11px] uppercase tracking-wider text-slate-300 block">
-              Cumulative CGPA
+        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div className="rounded-2xl bg-white/14 backdrop-blur-xs border border-white/20 px-3.5 sm:px-4 py-3">
+            <span className="text-[11px] uppercase tracking-wider text-purple-100 block">
+              CGPA
             </span>
             <strong className="text-xl sm:text-2xl font-bold font-mono-num mt-0.5 block">
               {Number(cgpaInfo.cgpa || 0).toFixed(2)}
             </strong>
           </div>
 
-          <div className="rounded-xl bg-white/8 border border-white/10 px-3.5 sm:px-4 py-3">
-            <span className="text-[11px] uppercase tracking-wider text-slate-300 block">
-              Registered Credits
+          <div className="rounded-2xl bg-white/14 backdrop-blur-xs border border-white/20 px-3.5 sm:px-4 py-3">
+            <span className="text-[11px] uppercase tracking-wider text-purple-100 block">
+              Credits
             </span>
             <strong className="text-xl sm:text-2xl font-bold font-mono-num mt-0.5 block">
               {regInfo.totalCreditHours}{' '}
-              <span className="text-sm font-normal text-slate-400">/ {regInfo.maxCreditHours}</span>
+              <span className="text-sm font-normal text-purple-200">/ {regInfo.maxCreditHours}</span>
             </strong>
           </div>
 
-          <div className="col-span-2 sm:col-span-1 rounded-xl bg-white/8 border border-white/10 px-3.5 sm:px-4 py-3">
-            <span className="text-[11px] uppercase tracking-wider text-slate-300 block">
+          <div className="col-span-2 sm:col-span-1 rounded-2xl bg-white/14 backdrop-blur-xs border border-white/20 px-3.5 sm:px-4 py-3">
+            <span className="text-[11px] uppercase tracking-wider text-purple-100 block">
               Fee Status
             </span>
             <span
               className={`inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full mt-1.5 ${
                 isPaid
-                  ? 'bg-emerald-400/20 text-emerald-300'
+                  ? 'bg-[#5BA642] text-white shadow-2xs'
                   : challan.status === 'rejected'
-                  ? 'bg-red-400/20 text-red-300'
-                  : 'bg-amber-400/20 text-amber-200'
+                  ? 'bg-red-500/80 text-white'
+                  : 'bg-amber-400 text-slate-950'
               }`}
             >
               {isPaid ? (
@@ -195,17 +195,17 @@ export default function StudentDashboard() {
             </div>
             <p className="text-xs text-[var(--text-secondary)] mt-1">
               {winOpen
-                ? 'Staggered registration slots distribute peak load fairly across batches so servers remain responsive.'
-                : `Course registration for Semester ${user.semester} is currently closed by the Registrar.`}
+                ? 'Course add and drop is currently open for your semester.'
+                : `Registration for Semester ${user.semester} is closed.`}
             </p>
           </div>
         </div>
 
         <Link
           to="/student/register"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shrink-0 transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#5BA642] hover:bg-[#4C8F36] text-white text-xs font-bold shrink-0 shadow-sm hover:-translate-y-0.5 transition-all"
         >
-          <span>Course Registration</span>
+          <span>Register Courses</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </section>
