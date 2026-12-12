@@ -1,0 +1,76 @@
+name: Bug report
+description: Something in the portal behaves incorrectly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For anything security-related, do not file here — follow
+        [SECURITY.md](../../blob/main/SECURITY.md) and use private reporting.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Course registration / seat allocation
+        - Fee challan or verification
+        - Online exam / timer
+        - Results, GPA or CGPA
+        - Date sheet / clash detection
+        - Admin portal
+        - Teacher portal
+        - Login / session
+        - Build, deploy or seeding
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: account
+    attributes:
+      label: Account used
+      description: Roll number of the demo account, or the role you were signed in as.
+      placeholder: FA24-BCS-001 (student)
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected to happen
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happened
+      description: Include the error code if one was shown (FEE_UNPAID, COURSE_FULL, WINDOW_CLOSED, SLOT_NOT_STARTED, CREDIT_LIMIT).
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Sign in as ...
+        2. Go to ...
+        3. Click ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you see this?
+      options:
+        - The live Render deployment
+        - A local development run
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: For local runs — Node version, OS, browser.
