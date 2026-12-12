@@ -558,13 +558,14 @@ UniAxis-Smart-Campus-Portal/
 │   │   └── smoke.js             # Security & edge-case suite
 │   ├── sql/                     # Split SQL for the Supabase SQL Editor
 │   ├── src/
-│   │   ├── lib/                 # clash · codes · eligibility · examLogic · grading · cache · csv
+│   │   ├── lib/                 # cache · clash · codes · csv · eligibility
+│   │   │                        # examLogic · grading · teacherCourses
 │   │   ├── middleware/          # auth · requireRole · rateLimit · errorHandler
 │   │   ├── routes/              # auth · fees · courses · registrations · exams
 │   │   │                        # results · notifications · admin · teacher
 │   │   ├── db.js                # pg.Pool over the Transaction Pooler
-│   │   └── index.js             # Express app + SPA static serving
-│   ├── schema.sql               # Tables, constraints, indexes, RLS
+│   │   ├── index.js             # Express app + SPA static serving
+│   │   └── schema.sql           # Tables, constraints, indexes, RLS
 │   └── supabase_seed.sql        # One-shot paste-and-run seed
 ├── frontend/
 │   ├── public/                  # Campus imagery, UniAxis logo
