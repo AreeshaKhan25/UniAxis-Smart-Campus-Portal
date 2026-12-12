@@ -134,29 +134,33 @@ A **single-service** deployment: Express serves both the `/api/*` surface and th
 
 ```mermaid
 flowchart TB
-    subgraph Client["🖥️  Browser"]
-        SPA["React 18 SPA<br/>Vite · React Router v6 · Tailwind 4<br/>Error Boundary · Toasts · Skeletons"]
+    subgraph client["Browser"]
+        SPA["React 18 SPA<br/>Vite, React Router v6, Tailwind 4<br/>Error Boundary, Toasts, Skeletons"]
     end
 
-    subgraph Render["☁️  Render — single Node.js 20 web service"]
-        direction TB
-        MW["Middleware chain<br/>helmet · compression · JSON 200kb cap"]
-        RL["Rate limiters<br/>login 10/min · register 20/min · verify 30/min"]
+    subgraph svc["Render: single Node.js 20 web service"]
+        MW["Middleware chain<br/>helmet, compression, 200kb JSON cap"]
+        RL["Rate limiters<br/>login 10/min, register 20/min, verify 30/min"]
         AUTH["JWT auth + requireRole guard"]
-        API["Express 5 API<br/>/api/auth · fees · courses · registrations<br/>exams · results · notifications · admin · teacher"]
-        CACHE["5s in-memory course cache<br/>invalidated on register / drop / edit"]
-        STATIC["Static SPA bundle<br/>frontend/dist"]
+        API["Express 5 API<br/>auth, fees, courses, registrations,<br/>exams, results, notifications, admin, teacher"]
+        CACHE["5s in-memory course cache<br/>invalidated on register, drop or edit"]
+        STATIC["Static SPA bundle from frontend/dist"]
     end
 
-    subgraph DB["🐘  Supabase PostgreSQL"]
-        POOL["pg.Pool → Transaction Pooler :6543 (IPv4)"]
-        TX["Row locks · atomic seat UPDATE<br/>CHECK no_overbooking · partial unique index<br/>FOR UPDATE SKIP LOCKED waitlist promotion"]
-        RLS["RLS enabled · zero public policies"]
+    subgraph data["Supabase PostgreSQL"]
+        POOL["pg.Pool via Transaction Pooler port 6543, IPv4"]
+        TX["Per-student row locks, atomic seat UPDATE<br/>no_overbooking CHECK, partial unique index<br/>FOR UPDATE SKIP LOCKED waitlist promotion"]
+        RLS["RLS enabled, zero public policies"]
     end
 
-    SPA -->|"fetch /api/*"| MW --> RL --> AUTH --> API
+    SPA -->|"fetch /api/*"| MW
+    MW --> RL
+    RL --> AUTH
+    AUTH --> API
     API --> CACHE
-    API --> POOL --> TX --> RLS
+    API --> POOL
+    POOL --> TX
+    TX --> RLS
     SPA -.->|"initial document"| STATIC
 ```
 
