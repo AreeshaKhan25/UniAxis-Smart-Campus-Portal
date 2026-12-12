@@ -2,70 +2,79 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Map Tailwind's primary indigo ramp to the UniAxis Lavender-Plum palette (#AF9AC9 anchor) */
+/* Map Tailwind indigo scale to Royal Amethyst Plum (#6F3BBD) & emerald to Fresh Leaf Green (#5BA642) */
 @theme {
-  --color-indigo-50: #f6f2fa;
-  --color-indigo-100: #ece4f5;
-  --color-indigo-200: #d9cceB;
-  --color-indigo-300: #af9ac9;
-  --color-indigo-400: #9d84bd;
-  --color-indigo-500: #896dad;
-  --color-indigo-600: #76599c;
-  --color-indigo-700: #624787;
-  --color-indigo-800: #4f396e;
-  --color-indigo-900: #3f2e58;
-  --color-indigo-950: #261b36;
+  --color-indigo-50: #f6f2fc;
+  --color-indigo-100: #ede4fa;
+  --color-indigo-200: #dbc8f5;
+  --color-indigo-300: #c19fed;
+  --color-indigo-400: #a370e3;
+  --color-indigo-500: #864dd4;
+  --color-indigo-600: #6f3bbd;
+  --color-indigo-700: #5c2fa2;
+  --color-indigo-800: #4c2885;
+  --color-indigo-900: #3f236d;
+  --color-indigo-950: #261246;
+
+  --color-emerald-50: #eef8eb;
+  --color-emerald-100: #daf0d4;
+  --color-emerald-200: #b8e2ad;
+  --color-emerald-300: #8ece7e;
+  --color-emerald-400: #6ebc56;
+  --color-emerald-500: #5ba642;
+  --color-emerald-600: #4c8f36;
+  --color-emerald-700: #3d742b;
+  --color-emerald-800: #335d25;
+  --color-emerald-900: #2b4d20;
+  --color-emerald-950: #15290f;
 }
 
 :root {
-  /* Teammate 5-Swatch Brand Palette: #E9E3DE · #A5937B · #E3C49B · #666161 · #AF9AC9 */
-  --palette-cream: #e9e3de;
-  --palette-taupe: #a5937b;
-  --palette-sand: #e3c49b;
-  --palette-charcoal: #666161;
-  --palette-lavender: #af9ac9;
-
-  --bg-canvas: #e9e3de;
-  --bg-surface: #fbf9f7;
-  --bg-subtle: #efeae4;
-  --bg-hero: #3d373c;
-  --text-primary: #2b2727;
-  --text-secondary: #666161;
-  --text-muted: #87796b;
-  --border-subtle: #dad0c6;
-  --border-strong: #a5937b;
-  --brand-primary: #76599c;
-  --brand-hover: #624787;
-  --brand-tint: rgba(175, 154, 201, 0.2);
-  --accent-amber: #b88444;
-  --accent-amber-bg: #f6ead9;
-  --status-paid: #059669;
-  --status-paid-bg: #ecfdf5;
+  --bg-canvas: #f6f5fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1edf9;
+  --bg-hero: #6635b3;
+  --text-primary: #221d33;
+  --text-secondary: #65617a;
+  --text-muted: #8e8aa3;
+  --border-subtle: #e7e1f3;
+  --border-strong: #cfc4e6;
+  --brand-primary: #6f3bbd;
+  --brand-hover: #5c2fa2;
+  --brand-green: #5ba642;
+  --brand-green-hover: #4c8f36;
+  --brand-tint: rgba(111, 59, 189, 0.08);
+  --accent-amber: #d97706;
+  --accent-amber-bg: #fef3c7;
+  --status-paid: #4c8f36;
+  --status-paid-bg: #eef8eb;
   --status-error: #dc2626;
   --status-error-bg: #fef2f2;
-  --card-shadow: 0 1px 3px rgba(60, 48, 38, 0.06), 0 6px 18px -4px rgba(60, 48, 38, 0.06);
+  --card-shadow: 0 2px 8px rgba(34, 29, 51, 0.03), 0 10px 26px -6px rgba(111, 59, 189, 0.06);
 }
 
 html.dark {
-  --bg-canvas: #17151a;
-  --bg-surface: #221f27;
-  --bg-subtle: #2c2833;
-  --bg-hero: #2a2431;
-  --text-primary: #f4f0ec;
-  --text-secondary: #c2bab3;
-  --text-muted: #a5937b;
-  --border-subtle: #383240;
-  --border-strong: #564c5e;
-  --brand-primary: #af9ac9;
-  --brand-hover: #c5b3dc;
-  --brand-tint: rgba(175, 154, 201, 0.18);
-  --accent-amber: #e3c49b;
-  --accent-amber-bg: rgba(227, 196, 155, 0.16);
-  --status-paid: #34d399;
-  --status-paid-bg: rgba(16, 185, 129, 0.14);
+  --bg-canvas: #100d1a;
+  --bg-surface: #191427;
+  --bg-subtle: #231c36;
+  --bg-hero: #582ca0;
+  --text-primary: #f5f3ff;
+  --text-secondary: #aba4c4;
+  --text-muted: #7b7396;
+  --border-subtle: #2d2545;
+  --border-strong: #433766;
+  --brand-primary: #9362de;
+  --brand-hover: #a87be8;
+  --brand-green: #62b048;
+  --brand-green-hover: #74c25a;
+  --brand-tint: rgba(147, 98, 222, 0.16);
+  --accent-amber: #fbbf24;
+  --accent-amber-bg: rgba(245, 158, 11, 0.14);
+  --status-paid: #74c25a;
+  --status-paid-bg: rgba(98, 176, 72, 0.16);
   --status-error: #f87171;
   --status-error-bg: rgba(239, 68, 68, 0.14);
-  --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.34);
+  --card-shadow: 0 6px 22px rgba(0, 0, 0, 0.36);
 }
 
 @layer base {
@@ -85,10 +94,32 @@ html.dark {
   input, button, select, textarea {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
+
+  /* Tactile hover & active transitions on interactive controls */
+  button:not(:disabled),
+  a[href] {
+    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.18s ease,
+                background-color 0.18s ease,
+                border-color 0.18s ease,
+                color 0.18s ease;
+  }
+
+  tbody tr {
+    transition: background-color 0.15s ease;
+  }
+
+  tbody tr:hover {
+    background-color: rgba(111, 59, 189, 0.035);
+  }
+
+  html.dark tbody tr:hover {
+    background-color: rgba(163, 112, 227, 0.055);
+  }
 }
 
 .font-mono-num {
-  font-family: "JetBrains Mono", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", monospace;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
@@ -100,44 +131,94 @@ html.dark {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--card-shadow);
-  border-radius: 14px;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  border-radius: 16px;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s ease,
+              border-color 0.22s ease;
+}
+
+.portal-card:hover {
+  border-color: var(--border-strong);
 }
 
 .portal-card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px -6px rgba(118, 89, 156, 0.18), 0 4px 12px -2px rgba(102, 97, 97, 0.08);
-  border-color: #af9ac9;
+  transform: translateY(-2.5px);
+  box-shadow: 0 14px 30px -8px rgba(111, 59, 189, 0.14), 0 4px 12px -2px rgba(34, 29, 51, 0.05);
+  border-color: rgba(111, 59, 189, 0.42);
 }
 
-/* Smooth Full-Screen Campus Photo Motion */
+.btn-lift:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px -4px rgba(111, 59, 189, 0.32);
+}
+
+.btn-lift:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Royal Plum Wave Hero Banner */
+.plum-hero-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #743ec7 0%, #6130ad 55%, #4d2491 100%);
+}
+
+.plum-hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: -35% -10% auto -10%;
+  height: 160%;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(255, 255, 255, 0.15) 0%, transparent 52%),
+    radial-gradient(ellipse at 85% 88%, rgba(91, 166, 66, 0.22) 0%, transparent 48%);
+  pointer-events: none;
+}
+
+/* Animations */
 @keyframes campusKenBurns {
   0% {
-    transform: scale(1.03) translate3d(0%, 0%, 0);
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+  25% {
+    transform: scale(1.10) translate3d(-1.8%, -1%, 0);
   }
   50% {
-    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+    transform: scale(1.13) translate3d(-0.8%, 1.2%, 0);
+  }
+  75% {
+    transform: scale(1.08) translate3d(1.5%, -0.7%, 0);
   }
   100% {
-    transform: scale(1.03) translate3d(0%, 0%, 0);
+    transform: scale(1.04) translate3d(0%, 0%, 0);
   }
 }
 
 @keyframes sunbeamDrift {
   0%, 100% {
-    opacity: 0.26;
-    transform: translate3d(-4%, -3%, 0) scale(1);
+    opacity: 0.24;
+    transform: translate3d(-5%, -4%, 0) scale(1);
   }
   50% {
-    opacity: 0.44;
-    transform: translate3d(4%, 3%, 0) scale(1.1);
+    opacity: 0.42;
+    transform: translate3d(5%, 4%, 0) scale(1.1);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @keyframes cardReveal {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.985);
+    transform: translateY(16px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -148,7 +229,7 @@ html.dark {
 @keyframes loginFadeUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -165,39 +246,42 @@ html.dark {
 }
 
 .animate-campus-pan {
-  animation: campusKenBurns 18s ease-in-out infinite;
+  animation: campusKenBurns 15s ease-in-out infinite;
   will-change: transform;
 }
 
 .animate-sunbeam {
-  animation: sunbeamDrift 9s ease-in-out infinite;
+  animation: sunbeamDrift 8s ease-in-out infinite;
+}
+
+.animate-page-in {
+  animation: pageEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-card-reveal {
-  animation: cardReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: cardReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-fade-up-1 {
-  animation: loginFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: loginFadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-fade-up-2 {
-  animation: loginFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+  animation: loginFadeUp 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
 }
 
 .animate-fade-up-3 {
-  animation: loginFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+  animation: loginFadeUp 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 
 .animate-fade-up-4 {
-  animation: loginFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+  animation: loginFadeUp 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
 }
 
 .animate-shake {
-  animation: loginShake 0.38s ease-in-out;
+  animation: loginShake 0.36s ease-in-out;
 }
 
-/* Print Stylesheet for Personalized Date Sheet & Challan Receipt */
 @media print {
   .no-print {
     display: none !important;

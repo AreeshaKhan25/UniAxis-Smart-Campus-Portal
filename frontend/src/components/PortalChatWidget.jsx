@@ -152,14 +152,14 @@ export default function PortalChatWidget() {
       {open ? (
         <div className="w-[calc(100vw-2rem)] max-w-[380px] rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-2xl overflow-hidden flex flex-col">
           {/* Chat Header with Roman Urdu / English Switcher */}
-          <div className="bg-gradient-to-r from-[#3D363F] to-[#5E4A78] text-white px-4 py-3 flex items-center justify-between gap-2">
+          <div className="bg-gradient-to-r from-[#6F3BBD] to-[#53259B] text-white px-4 py-3 flex items-center justify-between gap-2">
             <div>
               <div className="text-xs font-bold flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#E3C49B]" />
-                <span>UniAxis Portal Helpdesk</span>
+                <span className="w-2 h-2 rounded-full bg-[#8ECE7E]" />
+                <span>Campus Helpdesk</span>
               </div>
-              <span className="text-[11px] text-slate-300">
-                {lang === 'ur' ? 'Roman Urdu Mode Active' : 'English Mode Active'}
+              <span className="text-[11px] text-purple-200">
+                {lang === 'ur' ? 'Roman Urdu' : 'English'}
               </span>
             </div>
 
@@ -251,7 +251,7 @@ export default function PortalChatWidget() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-lg cursor-pointer transition-transform hover:scale-[1.02]"
+          className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full bg-[#5BA642] hover:bg-[#4C8F36] text-white text-xs font-bold shadow-[0_10px_24px_-4px_rgba(91,166,66,0.5)] cursor-pointer transition-all hover:-translate-y-0.5"
         >
           <MessageSquareText className="w-4 h-4" />
           <span className="hidden xs:inline sm:inline">Help Chat (EN / اردو)</span>

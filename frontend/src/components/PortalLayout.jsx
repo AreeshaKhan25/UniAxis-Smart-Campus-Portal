@@ -11,7 +11,6 @@ import {
   SlidersHorizontal,
   CalendarClock,
   FileSpreadsheet,
-  GraduationCap,
   LogOut,
   Menu,
   X,
@@ -42,13 +41,13 @@ const NAV_BY_ROLE = {
     { to: '/admin/users', label: 'Students & Teachers', icon: Users },
     { to: '/admin/courses', label: 'Manage Courses', icon: BookOpen },
     { to: '/admin/challans', label: 'Challan Management', icon: Receipt },
-    { to: '/admin/registration', label: 'Registration & Reports', icon: SlidersHorizontal },
+    { to: '/admin/registration', label: 'Windows & Reports', icon: SlidersHorizontal },
     { to: '/admin/exams', label: 'Exams & Date Sheet', icon: CalendarClock },
     { to: '/admin/results', label: 'Publish Results', icon: FileSpreadsheet },
   ],
   teacher: [
     { to: '/teacher', label: 'Roster & Attendance', icon: ClipboardCheck, end: true },
-    { to: '/teacher/exams', label: 'Create Online Exam', icon: FileQuestion },
+    { to: '/teacher/exams', label: 'Online Quizzes', icon: FileQuestion },
   ],
 };
 
@@ -106,7 +105,6 @@ export default function PortalLayout() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] flex overflow-x-hidden">
-      {/* Mobile Backdrop */}
       {mobileOpen && (
         <div
           className="no-print fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-40 lg:hidden"
@@ -114,19 +112,17 @@ export default function PortalLayout() {
         />
       )}
 
-      {/* UniAxis Lavender-Plum & Warm Sandstone Sidebar */}
+      {/* Clean White / Deep-Plum Sidebar with Leaf Green Active Pill & Purple Hover */}
       <aside
-        className={`no-print fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 overflow-y-auto bg-gradient-to-b from-[#7E64A6] via-[#6E5495] to-[#564079] dark:from-[#292235] dark:via-[#221C2D] dark:to-[#1A1523] text-white flex flex-col justify-between shadow-xl border-r border-[#A5937B]/30 transition-transform duration-200 ${
+        className={`no-print fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 overflow-y-auto bg-[var(--bg-surface)] border-r border-[var(--border-subtle)] flex flex-col justify-between transition-transform duration-200 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         <div className="p-4">
-          {/* Brand Header */}
           <div className="flex items-center justify-between px-2 py-2 mb-6">
             <Link to="/" className="group">
               <BrandLogo
                 size="md"
-                variant="sidebar"
                 subtitle={`Abbottabad · ${
                   user?.role === 'admin' ? 'Admin' : user?.role === 'teacher' ? 'Faculty' : 'Student'
                 }`}
@@ -135,14 +131,13 @@ export default function PortalLayout() {
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="lg:hidden p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 cursor-pointer"
+              className="lg:hidden p-1.5 rounded-xl text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
               aria-label="Close navigation menu"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Pill Navigation Links */}
           <nav className="space-y-1.5">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -152,21 +147,25 @@ export default function PortalLayout() {
                   to={item.to}
                   end={item.end}
                   className={({ isActive }) =>
-                    `group flex items-center gap-3.5 px-4 py-3 rounded-2xl text-[13.5px] transition-all duration-200 ${
+                    `group flex items-center gap-3 px-3 py-2.5 rounded-full text-[13.5px] transition-all duration-200 ${
                       isActive
-                        ? 'bg-[#FBF9F7] text-[#5E4682] dark:bg-[#E9E3DE] dark:text-[#3A2B54] font-bold shadow-[0_8px_20px_rgba(25,18,48,0.22)] translate-x-0.5'
-                        : 'text-white/90 font-medium hover:bg-white/14 hover:text-white hover:translate-x-1'
+                        ? 'bg-[#5BA642] text-white font-bold shadow-[0_8px_18px_-4px_rgba(91,166,66,0.55)]'
+                        : 'text-[var(--text-secondary)] font-medium hover:bg-[#F3EEFC] dark:hover:bg-white/6 hover:text-[#6F3BBD] dark:hover:text-[#C19FED] hover:translate-x-1'
                     }`
                   }
                 >
                   {({ isActive }) => (
                     <>
-                      <Icon
-                        className={`w-[18px] h-[18px] shrink-0 transition-transform duration-200 group-hover:scale-110 ${
-                          isActive ? 'text-[#76599C]' : 'text-[#E3C49B]'
+                      <span
+                        className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 ${
+                          isActive
+                            ? 'bg-white text-[#5BA642] shadow-2xs'
+                            : 'text-[var(--text-muted)] group-hover:text-[#6F3BBD] dark:group-hover:text-[#C19FED]'
                         }`}
-                      />
-                      <span className="truncate">{item.label}</span>
+                      >
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <span className="truncate pr-1">{item.label}</span>
                     </>
                   )}
                 </NavLink>
@@ -174,27 +173,27 @@ export default function PortalLayout() {
             })}
           </nav>
 
-          {/* Secondary Verify Challan Link */}
-          <div className="mt-6 pt-4 border-t border-white/15">
+          <div className="mt-6 pt-4 border-t border-[var(--border-subtle)]">
             <Link
               to="/verify-challan"
-              className="group flex items-center gap-3 px-4 py-2.5 rounded-2xl text-xs font-semibold text-white/90 hover:bg-white/14 hover:text-white hover:translate-x-1 transition-all duration-200"
+              className="group flex items-center gap-3 px-3.5 py-2.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:bg-[#EEF8EB] dark:hover:bg-emerald-950/35 hover:text-[#4C8F36] dark:hover:text-[#8ECE7E] hover:translate-x-1 transition-all duration-200"
             >
-              <ShieldCheck className="w-4 h-4 text-[#E3C49B] shrink-0 group-hover:scale-110 transition-transform" />
+              <ShieldCheck className="w-4 h-4 text-[#5BA642] shrink-0 group-hover:scale-110 transition-transform" />
               <span>Verify Challan</span>
             </Link>
           </div>
         </div>
 
-        {/* Bottom User Profile & Logout */}
-        <div className="p-4 border-t border-white/15 space-y-2.5 bg-black/12">
+        <div className="p-4 border-t border-[var(--border-subtle)] space-y-2.5">
           <div className="flex items-center gap-3 px-2">
-            <div className="w-9 h-9 rounded-full bg-[#E3C49B] text-[#2B2727] text-xs font-extrabold flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-9 h-9 rounded-full bg-[#F3EEFC] dark:bg-indigo-950 ring-2 ring-[#5BA642]/45 text-[#6F3BBD] dark:text-indigo-200 text-xs font-extrabold flex items-center justify-center shrink-0">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-xs font-semibold text-white truncate">{user?.name}</div>
-              <div className="text-[11px] text-white/75 tabular-nums truncate">
+              <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
+                {user?.name}
+              </div>
+              <div className="text-[11px] text-[var(--text-secondary)] tabular-nums truncate">
                 {user?.rollNumber}
               </div>
             </div>
@@ -206,17 +205,16 @@ export default function PortalLayout() {
               logout();
               navigate('/login');
             }}
-            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-xs font-semibold text-white/90 hover:bg-white/18 hover:text-white transition-all cursor-pointer"
+            className="w-full flex items-center gap-3 px-4 py-2 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:bg-red-50 dark:hover:bg-red-950/35 hover:text-red-600 dark:hover:text-red-400 transition-all cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
-            <span>Logout</span>
+            <span>Sign Out</span>
           </button>
         </div>
       </aside>
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Top Utility Bar */}
         <header className="no-print sticky top-0 z-30 h-16 bg-[var(--bg-surface)]/95 backdrop-blur-md border-b border-[var(--border-subtle)] px-3.5 sm:px-6 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
@@ -227,8 +225,8 @@ export default function PortalLayout() {
             >
               <Menu className="w-4 h-4" />
             </button>
-            <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-[#E3C49B]/35 border border-[#A5937B]/40 text-[#4A3B28] dark:text-[#E3C49B] text-xs font-bold shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#76599C] dark:bg-[#AF9AC9]" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3EEFC] dark:bg-[#241C38] border border-[#E2D6F7] dark:border-[#392D58] text-[#5C2FA2] dark:text-[#C9ADEE] text-xs font-bold shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#5BA642]" />
               Spring 2027
             </span>
             {user?.semester && (
@@ -239,7 +237,6 @@ export default function PortalLayout() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {/* Notifications Bell (Student) */}
             {user?.role === 'student' && (
               <div className="relative">
                 <button
@@ -248,12 +245,12 @@ export default function PortalLayout() {
                     setNotifOpen((o) => !o);
                     if (!notifOpen) loadNotifications();
                   }}
-                  className="relative p-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-indigo-400 transition-all cursor-pointer"
+                  className="relative p-2 rounded-full border border-[var(--border-subtle)] bg-[#F3EEFC] dark:bg-[#241C38] text-[#6F3BBD] dark:text-[#C9ADEE] hover:border-[#6F3BBD] hover:-translate-y-0.5 transition-all cursor-pointer"
                   aria-label="Notifications"
                 >
                   <Bell className="w-4 h-4" />
                   {unreadCount > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                    <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#5BA642] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
                       {unreadCount}
                     </span>
                   )}
@@ -267,7 +264,7 @@ export default function PortalLayout() {
                       </span>
                       <div className="flex items-center gap-2">
                         {unreadCount > 0 && (
-                          <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+                          <span className="text-[11px] font-semibold text-[#5BA642]">
                             {unreadCount} unread
                           </span>
                         )}
@@ -283,7 +280,7 @@ export default function PortalLayout() {
                     </div>
                     {notifications.length === 0 ? (
                       <p className="text-xs text-[var(--text-secondary)] py-4 text-center">
-                        No notifications yet. Waitlist promotions and date-sheet revisions appear here.
+                        No unread notifications.
                       </p>
                     ) : (
                       <div className="space-y-2 max-h-64 overflow-y-auto">
@@ -294,7 +291,7 @@ export default function PortalLayout() {
                             className={`p-2.5 rounded-xl border text-xs cursor-pointer transition-colors ${
                               n.isRead
                                 ? 'border-transparent bg-[var(--bg-canvas)] text-[var(--text-secondary)]'
-                                : 'border-indigo-200 dark:border-indigo-800 bg-indigo-50/60 dark:bg-indigo-950/35 text-[var(--text-primary)] font-medium'
+                                : 'border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/35 text-[var(--text-primary)] font-medium'
                             }`}
                           >
                             <p>{n.message}</p>
@@ -314,11 +311,10 @@ export default function PortalLayout() {
               </div>
             )}
 
-            {/* Theme Toggle */}
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-indigo-400 transition-all cursor-pointer"
+              className="p-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[#6F3BBD] hover:border-[#6F3BBD] hover:-translate-y-0.5 transition-all cursor-pointer"
               title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -326,8 +322,10 @@ export default function PortalLayout() {
           </div>
         </header>
 
-        {/* Page Outlet */}
-        <main className="flex-1 p-3.5 sm:p-6 lg:p-8 pb-20 sm:pb-24 max-w-7xl w-full mx-auto">
+        <main
+          key={location.pathname}
+          className="animate-page-in flex-1 p-3.5 sm:p-6 lg:p-8 pb-20 sm:pb-24 max-w-7xl w-full mx-auto"
+        >
           <Outlet />
         </main>
       </div>
