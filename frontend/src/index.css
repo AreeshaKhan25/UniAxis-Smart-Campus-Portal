@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Map Tailwind's primary indigo ramp to the UniAxis Lavender-Plum palette (#AF9AC9 anchor) */
+@theme {
+  --color-indigo-50: #f6f2fa;
+  --color-indigo-100: #ece4f5;
+  --color-indigo-200: #d9cceB;
+  --color-indigo-300: #af9ac9;
+  --color-indigo-400: #9d84bd;
+  --color-indigo-500: #896dad;
+  --color-indigo-600: #76599c;
+  --color-indigo-700: #624787;
+  --color-indigo-800: #4f396e;
+  --color-indigo-900: #3f2e58;
+  --color-indigo-950: #261b36;
+}
+
+:root {
+  /* Teammate 5-Swatch Brand Palette: #E9E3DE · #A5937B · #E3C49B · #666161 · #AF9AC9 */
+  --palette-cream: #e9e3de;
+  --palette-taupe: #a5937b;
+  --palette-sand: #e3c49b;
+  --palette-charcoal: #666161;
+  --palette-lavender: #af9ac9;
+
+  --bg-canvas: #e9e3de;
+  --bg-surface: #fbf9f7;
+  --bg-subtle: #efeae4;
+  --bg-hero: #3d373c;
+  --text-primary: #2b2727;
+  --text-secondary: #666161;
+  --text-muted: #87796b;
+  --border-subtle: #dad0c6;
+  --border-strong: #a5937b;
+  --brand-primary: #76599c;
+  --brand-hover: #624787;
+  --brand-tint: rgba(175, 154, 201, 0.2);
+  --accent-amber: #b88444;
+  --accent-amber-bg: #f6ead9;
+  --status-paid: #059669;
+  --status-paid-bg: #ecfdf5;
+  --status-error: #dc2626;
+  --status-error-bg: #fef2f2;
+  --card-shadow: 0 1px 3px rgba(60, 48, 38, 0.06), 0 6px 18px -4px rgba(60, 48, 38, 0.06);
+}
+
+html.dark {
+  --bg-canvas: #17151a;
+  --bg-surface: #221f27;
+  --bg-subtle: #2c2833;
+  --bg-hero: #2a2431;
+  --text-primary: #f4f0ec;
+  --text-secondary: #c2bab3;
+  --text-muted: #a5937b;
+  --border-subtle: #383240;
+  --border-strong: #564c5e;
+  --brand-primary: #af9ac9;
+  --brand-hover: #c5b3dc;
+  --brand-tint: rgba(175, 154, 201, 0.18);
+  --accent-amber: #e3c49b;
+  --accent-amber-bg: rgba(227, 196, 155, 0.16);
+  --status-paid: #34d399;
+  --status-paid-bg: rgba(16, 185, 129, 0.14);
+  --status-error: #f87171;
+  --status-error-bg: rgba(239, 68, 68, 0.14);
+  --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.34);
+}
+
+@layer base {
+  html, body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  input, button, select, textarea {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.portal-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  border-radius: 14px;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.portal-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(118, 89, 156, 0.18), 0 4px 12px -2px rgba(102, 97, 97, 0.08);
+  border-color: #af9ac9;
+}
+
+/* Smooth Full-Screen Campus Photo Motion */
+@keyframes campusKenBurns {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes sunbeamDrift {
+  0%, 100% {
+    opacity: 0.26;
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  50% {
+    opacity: 0.44;
+    transform: translate3d(4%, 3%, 0) scale(1.1);
+  }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes loginFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loginShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-campus-pan {
+  animation: campusKenBurns 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sunbeam {
+  animation: sunbeamDrift 9s ease-in-out infinite;
+}
+
+.animate-card-reveal {
+  animation: cardReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-1 {
+  animation: loginFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-2 {
+  animation: loginFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.animate-fade-up-3 {
+  animation: loginFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.animate-fade-up-4 {
+  animation: loginFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.animate-shake {
+  animation: loginShake 0.38s ease-in-out;
+}
+
+/* Print Stylesheet for Personalized Date Sheet & Challan Receipt */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body, html {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+}
