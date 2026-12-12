@@ -607,6 +607,8 @@ UniAxis-Smart-Campus-Portal/
 
 Built for the **CITE 2026** competition · COMSATS University Islamabad, Abbottabad Campus
 
+Released under the [MIT License](LICENSE).
+
 <br/>
 
 ⭐ **If this project is useful to you, consider starring the repository.**
