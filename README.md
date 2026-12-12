@@ -2,16 +2,15 @@
 
 # 🎓 UniAxis — Smart Campus Portal
 
-### Turning registration-day chaos into atomic, verifiable fairness.
+### Course Registration, Fee Verification & Examination Portal
 
-**A production-grade university registration, fee-verification and examination platform**<br/>
-built for **COMSATS University Islamabad — Abbottabad Campus** · *CITE 2026 Competition*
+**Full-stack academic portal built for COMSATS University Islamabad — Abbottabad Campus** · *CITE 2026*
 
 <br/>
 
-[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_App-6D28D9?style=for-the-badge&logoColor=white)](https://tekknights-cite-uniportal-2.onrender.com)
-[![Verify Challan](https://img.shields.io/badge/🔎_Public_Verifier-Try_It-059669?style=for-the-badge&logoColor=white)](https://tekknights-cite-uniportal-2.onrender.com/verify-challan)
-[![API Health](https://img.shields.io/badge/💚_API_Health-/api/health-16A34A?style=for-the-badge&logoColor=white)](https://tekknights-cite-uniportal-2.onrender.com/api/health)
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_App-6F3BBD?style=for-the-badge&logoColor=white)](https://tekknights-cite-uniportal-2.onrender.com)
+[![Verify Challan](https://img.shields.io/badge/🔎_Public_Verifier-Try_It-5BA642?style=for-the-badge&logoColor=white)](https://tekknights-cite-uniportal-2.onrender.com/verify-challan)
+[![API Health](https://img.shields.io/badge/💚_API_Health-/api/health-4A8C33?style=for-the-badge&logoColor=white)](https://tekknights-cite-uniportal-2.onrender.com/api/health)
 
 <br/>
 
@@ -43,11 +42,11 @@ built for **COMSATS University Islamabad — Abbottabad Campus** · *CITE 2026 C
 
 | | | |
 |---|---|---|
-| [🌐 Live Demo](#-live-demo) | [✨ Highlights](#-highlights) | [🏗️ Architecture](#️-architecture) |
-| [🖼️ Screenshots](#️-screenshot-gallery) | [⚡ Quick Start](#-quick-start) | [🔑 Demo Accounts](#-demo-accounts) |
-| [🏁 Zero Overbooking](#-zero-overbooking--seat-fairness) | [🧯 Load Handling](#-registration-day-load-handling-all-7-techniques) | [🛡️ Fee Fraud Prevention](#️-fee-fraud-prevention) |
-| [📊 Grading & CGPA](#-grading-scale--cgpa-formula) | [🔌 API Reference](#-api-reference) | [🧪 Verification Suites](#-verification-suites) |
-| [📁 Project Structure](#-project-structure) | [⚠️ Known Limitations](#️-known-limitations--future-work) | [👤 Author](#-author) |
+| [🌐 Live Demo](#-live-demo) | [✨ Highlights](#-highlights) | [🎨 UI & Design System](#-ui--design-system-refresh) |
+| [🏗️ Architecture](#️-architecture) | [🖼️ Screenshots](#️-screenshot-gallery) | [⚡ Quick Start](#-quick-start) |
+| [🔑 Demo Accounts](#-demo-accounts) | [🏁 Zero Overbooking](#-zero-overbooking--seat-fairness) | [🧯 Load Handling](#-registration-day-load-handling-all-7-techniques) |
+| [🛡️ Fee Fraud Prevention](#️-fee-fraud-prevention) | [📊 Grading & CGPA](#-grading-scale--cgpa-formula) | [🔌 API Reference](#-api-reference) |
+| [🧪 Verification Suites](#-verification-suites) | [📁 Project Structure](#-project-structure) | [⚠️ Known Limitations](#️-known-limitations--future-work) |
 
 ---
 
@@ -185,67 +184,79 @@ flowchart TB
 
 ---
 
+## 🎨 UI & Design System Refresh
+
+| Area | What Changed |
+|---|---|
+| **Color Palette** | Replaced the muted beige/charcoal surfaces with **Royal Amethyst Plum (`#6F3BBD`)**, **Crisp Alabaster White (`#FFFFFF` / `#F6F5FB`)**, and **Fresh Leaf Green (`#5BA642`)** accents, paired with a **Plum-Obsidian (`#100D1A` / `#191427`)** dark mode. |
+| **Portal Navigation Rail** | Crisp white sidebar rail featuring a **Leaf Green active pill** with a circular white icon badge, lavender slide-on-hover transitions, and clean role indicators. |
+| **Split-Screen Login** | Separated **Student** and **Staff & Admin** tabs, moved test credentials into a compact **Demo Accounts** quick-fill menu, removed text clutter over the campus photo, and added HD golden-hour COMSATS Abbottabad photography with subtle Ken Burns motion and cursor-hover parallax. |
+| **Campus Homepage & Copy** | Replaced AI/database-spec buzzwords across the homepage, login, and portal banners with concise academic copy and high-resolution campus courtyard and academic-block photography. |
+| **Hover & Motion Polish** | Added card elevation hovers, tactile button lifts, soft lavender table-row hover highlights, and smooth route-entry transitions (`prefers-reduced-motion` aware). |
+
+---
+
 ## 🖼️ Screenshot Gallery
 
 <table>
 <tr>
 <td width="50%" valign="top">
 <img src="screenshots/01-login.png" alt="Login portal" width="100%"/>
-<p align="center"><b>Split-screen login</b><br/><sub>Student and staff entry, roll number <i>or</i> email</sub></p>
+<p align="center"><b>Split-screen login</b><br/><sub>Student & Staff tabs, Demo Accounts quick-fill, animated HD campus view</sub></p>
 </td>
 <td width="50%" valign="top">
 <img src="screenshots/04-student-dashboard.png" alt="Student dashboard" width="100%"/>
-<p align="center"><b>Student dashboard</b><br/><sub>Fee status, registration window, staggered slot, credit load, CGPA</sub></p>
+<p align="center"><b>Student dashboard</b><br/><sub>Royal Plum profile banner, Leaf Green active nav pill, slot & challan summary</sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="screenshots/02-verify-challan-genuine.png" alt="Genuine challan verification" width="100%"/>
-<p align="center"><b>Public verifier — <code>GENUINE_PAID</code></b><br/><sub>Bank-teller style lookup, no login required</sub></p>
+<p align="center"><b>Public verifier — <code>GENUINE_PAID</code></b><br/><sub>Instant receipt lookup, no login required</sub></p>
 </td>
 <td width="50%" valign="top">
 <img src="screenshots/03-verify-challan-invalid.png" alt="Invalid challan verification" width="100%"/>
-<p align="center"><b>Public verifier — <code>INVALID_CODE</code></b><br/><sub>Forged verification code rejected</sub></p>
+<p align="center"><b>Public verifier — <code>INVALID_CODE</code></b><br/><sub>Forged or mismatched receipt code flagged immediately</sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="screenshots/06-student-course-registration.png" alt="Course registration" width="100%"/>
-<p align="center"><b>Course registration</b><br/><sub>Live seat progress bars — <code>CSC363</code> filled to 3/3</sub></p>
+<p align="center"><b>Course registration</b><br/><sub>Live seat bars, eligibility cards, and <code>CSC363</code> filled to 3/3</sub></p>
 </td>
 <td width="50%" valign="top">
 <img src="screenshots/05-student-fee-challan.png" alt="Fee challan" width="100%"/>
-<p align="center"><b>Fee challan</b><br/><sub>8-character cryptographic verification code</sub></p>
+<p align="center"><b>Fee challan</b><br/><sub>Tuition voucher details & 8-character cryptographic verification code</sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="screenshots/07-student-online-exam-timer.png" alt="Online exam" width="100%"/>
-<p align="center"><b>Timed online assessment</b><br/><sub>Server-backed countdown, question navigator, live autosave</sub></p>
+<p align="center"><b>Timed online assessment</b><br/><sub>Server-backed countdown, question navigator, and live autosave</sub></p>
 </td>
 <td width="50%" valign="top">
 <img src="screenshots/08-student-results-cgpa.png" alt="Results and CGPA" width="100%"/>
-<p align="center"><b>Results & CGPA</b><br/><sub>Semester GPA, running CGPA, grading scale</sub></p>
+<p align="center"><b>Results & CGPA</b><br/><sub>Semester GPA, cumulative CGPA, and official grading scale</sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="screenshots/09-admin-dashboard.png" alt="Admin dashboard" width="100%"/>
-<p align="center"><b>Admin dashboard</b><br/><sub>Telemetry, nearly-full courses, paginated student directory</sub></p>
+<p align="center"><b>Admin dashboard</b><br/><sub>Enrollment metrics, capacity watch, and searchable student directory</sub></p>
 </td>
 <td width="50%" valign="top">
 <img src="screenshots/10-admin-datesheet-clashes.png" alt="Date sheet clash detection" width="100%"/>
-<p align="center"><b>Date sheet clash detection</b><br/><sub>Room & student conflicts block publication</sub></p>
+<p align="center"><b>Date sheet clash detection</b><br/><sub>Room & student conflicts highlighted and blocked before publishing</sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="screenshots/11-admin-challan-management.png" alt="Challan management" width="100%"/>
-<p align="center"><b>Challan management</b><br/><sub>Filtering, search, pagination, CSV export, rejection</sub></p>
+<p align="center"><b>Challan management</b><br/><sub>Status filters, search, pagination, CSV export, and dispute rejection</sub></p>
 </td>
 <td width="50%" valign="top">
 <img src="screenshots/12-mobile-responsive-student.png" alt="Mobile responsive layout" width="100%"/>
-<p align="center"><b>Mobile responsive — 375 × 812</b><br/><sub>Every route verified at phone viewport</sub></p>
+<p align="center"><b>Mobile responsive — 375 × 812</b><br/><sub>Adaptive mobile drawer & stacked cards verified at phone viewport</sub></p>
 </td>
 </tr>
 </table>
