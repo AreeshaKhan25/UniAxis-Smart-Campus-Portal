@@ -1,0 +1,14 @@
+# Normalize line endings in the repository; check out native on each platform.
+* text=auto eol=lf
+
+# Generated database artefacts — excluded from language statistics so the
+# repository reports its actual application languages.
+backend/supabase_seed.sql  linguist-generated=true
+backend/sql/*.sql          linguist-generated=true
+
+# Organizer-supplied fixture data.
+backend/data/*.json        linguist-generated=true
+
+# Binary assets.
+*.png  binary
+*.jpg  binary
