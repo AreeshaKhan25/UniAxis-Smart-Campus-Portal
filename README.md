@@ -8,9 +8,9 @@
 
 <br/>
 
-[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_App-6F3BBD?style=for-the-badge&logoColor=white)](https://tekknights-cite-uniportal-2.onrender.com)
-[![Verify Challan](https://img.shields.io/badge/🔎_Public_Verifier-Try_It-5BA642?style=for-the-badge&logoColor=white)](https://tekknights-cite-uniportal-2.onrender.com/verify-challan)
-[![API Health](https://img.shields.io/badge/💚_API_Health-/api/health-4A8C33?style=for-the-badge&logoColor=white)](https://tekknights-cite-uniportal-2.onrender.com/api/health)
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_App-6F3BBD?style=for-the-badge&logoColor=white)](https://uniaxis-smart-campus-portal.vercel.app)
+[![Verify Challan](https://img.shields.io/badge/🔎_Public_Verifier-Try_It-5BA642?style=for-the-badge&logoColor=white)](https://uniaxis-smart-campus-portal.vercel.app/verify-challan)
+[![API Health](https://img.shields.io/badge/💚_API_Health-/api/health-4A8C33?style=for-the-badge&logoColor=white)](https://uniaxis-smart-campus-portal.vercel.app/api/health)
 
 <br/>
 
@@ -27,7 +27,8 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
-![Render](https://img.shields.io/badge/Deployed_on_Render-46E3B7?style=flat-square&logo=render&logoColor=black)
+![Vercel](https://img.shields.io/badge/Frontend_on_Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+![Render](https://img.shields.io/badge/API_on_Render-46E3B7?style=flat-square&logo=render&logoColor=black)
 ![JWT](https://img.shields.io/badge/JWT_Auth-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)
 
 <br/>
@@ -52,21 +53,21 @@
 
 ## 🌐 Live Demo
 
-> **Hosted on Render (free tier).** The first request after a period of inactivity may take **30–50 seconds** while the instance cold-starts — subsequent requests are instant.
+> **Instant UI on Vercel + Live API on Render.** The frontend loads immediately from Vercel's edge CDN while `/api/*` requests proxy transparently to the Render Node/PostgreSQL service (note: the very first API request after idle may take **20–40 seconds** while Render's free-tier API wakes up).
 
 | Entry Point | URL | What to try |
 |---|---|---|
-| 🏠 **Landing page** | **[tekknights-cite-uniportal-2.onrender.com](https://tekknights-cite-uniportal-2.onrender.com)** | Animated intro, module overview, bilingual (EN / اردو) help chat |
-| 🔐 **Portal login** | [`/login`](https://tekknights-cite-uniportal-2.onrender.com/login) | Sign in with any [demo account](#-demo-accounts) below |
-| 🔎 **Public challan verifier** | [`/verify-challan`](https://tekknights-cite-uniportal-2.onrender.com/verify-challan) | No login required — verify a fee challan like a bank teller would |
-| 💚 **API health probe** | [`/api/health`](https://tekknights-cite-uniportal-2.onrender.com/api/health) | Returns `{"ok":true}` |
+| 🏠 **Landing page** | **[uniaxis-smart-campus-portal.vercel.app](https://uniaxis-smart-campus-portal.vercel.app)** | Campus homepage, academic services overview, bilingual (EN / اردو) help chat |
+| 🔐 **Portal login** | [`/login`](https://uniaxis-smart-campus-portal.vercel.app/login) | Sign in with any [demo account](#-demo-accounts) below (Student or Staff & Admin) |
+| 🔎 **Public challan verifier** | [`/verify-challan`](https://uniaxis-smart-campus-portal.vercel.app/verify-challan) | No login required — verify a fee challan receipt with its 8-character code |
+| 💚 **API health probe** | [`/api/health`](https://uniaxis-smart-campus-portal.vercel.app/api/health) | Returns `{"ok":true}` |
 
 ### Try the fraud detector right now — no login needed
 
 | Scenario | One-click live API call | Expected response |
 |---|---|---|
-| ✅ **Genuine paid challan** | [`/api/fees/verify/CH-2027S-00001?code=MGWTEUWL`](https://tekknights-cite-uniportal-2.onrender.com/api/fees/verify/CH-2027S-00001?code=MGWTEUWL) | `{"result":"GENUINE_PAID", ...}` |
-| ❌ **Forged verification code** | [`/api/fees/verify/CH-2027S-00001?code=BADCODE1`](https://tekknights-cite-uniportal-2.onrender.com/api/fees/verify/CH-2027S-00001?code=BADCODE1) | `{"result":"INVALID_CODE", ...}` |
+| ✅ **Genuine paid challan** | [`/api/fees/verify/CH-2027S-00001?code=MGWTEUWL`](https://uniaxis-smart-campus-portal.vercel.app/api/fees/verify/CH-2027S-00001?code=MGWTEUWL) | `{"result":"GENUINE_PAID", ...}` |
+| ❌ **Forged verification code** | [`/api/fees/verify/CH-2027S-00001?code=BADCODE1`](https://uniaxis-smart-campus-portal.vercel.app/api/fees/verify/CH-2027S-00001?code=BADCODE1) | `{"result":"INVALID_CODE", ...}` |
 
 *The `verification_code` is **never** returned by the API — the endpoint only confirms or denies a code you already hold.*
 
