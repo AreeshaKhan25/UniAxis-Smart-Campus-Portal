@@ -15,6 +15,12 @@ built for **COMSATS University Islamabad — Abbottabad Campus** · *CITE 2026 C
 
 <br/>
 
+[![CI](https://github.com/AreeshaKhan25/UniAxis-Smart-Campus-Portal/actions/workflows/ci.yml/badge.svg)](https://github.com/AreeshaKhan25/UniAxis-Smart-Campus-Portal/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+<br/>
+
 ![Node.js](https://img.shields.io/badge/Node.js_20-339933?style=flat-square&logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express_5-000000?style=flat-square&logo=express&logoColor=white)
 ![React](https://img.shields.io/badge/React_18-61DAFB?style=flat-square&logo=react&logoColor=black)
@@ -541,6 +547,18 @@ npm run loadtest          # 50-way concurrent seat race — asserts zero overboo
 | `verify:cgpa` | Credit-weighted CGPA for every seeded student | ✅ **200 / 200** |
 | `smoke` | Auth guards, role escalation, answer-key leakage, edge cases | ✅ **Pass** |
 | `loadtest` | Concurrency, overbooking, duplicate prevention | ✅ **Pass** |
+
+---
+
+## 🤝 Contributing & Security
+
+| Document | Purpose |
+|---|---|
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Setup, pre-PR checks, invariants that must not be broken, commit format |
+| [`SECURITY.md`](SECURITY.md) | Private vulnerability reporting, scope, and the controls in place |
+| [`LICENSE`](LICENSE) | MIT |
+
+Continuous integration builds the SPA and syntax-checks the backend on **Node 20 and 22** for every push and pull request. The four database-backed suites run locally — see [Verification Suites](#-verification-suites).
 
 ---
 
